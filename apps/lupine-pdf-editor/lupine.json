@@ -26,6 +26,11 @@
     },
     {
       "env": "all",
+      "from": "web/src/lupine-pdf-editor/assets",
+      "to": "web/lupine-pdf-editor/assets"
+    },
+    {
+      "env": "all",
       "from": "api/resources",
       "to": "data/resources"
     }

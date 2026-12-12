@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    // dom: the editor is a web page (only for the web for now)
+    "lib": ["es2020", "dom"],
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "lupine.native.core",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

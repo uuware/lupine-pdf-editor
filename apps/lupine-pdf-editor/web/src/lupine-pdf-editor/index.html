@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-theme="<!--META-THEME-->">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title><!--META-TITLE--></title>
@@ -22,12 +22,18 @@
     <meta property="twitter:description" content="Lupine PDF Editor （Powered by Lupine.js）" />
     <meta property="twitter:image" content="https://uuware.github.io/lupine-pdf-editor/assets/og-image.png" />
 
-    <link rel="icon" type="image/x-icon" href="{SUBDIR}/assets/favicon.ico" type="image/x-icon" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <!--META-ENV-START-->
     <!--META-ENV-END-->
     <link rel="shortcut icon" href="{SUBDIR}/assets/favicon.ico?t={hash}" type="image/x-icon" />
-    <link rel="stylesheet" type="text/css" href="{SUBDIR}/index.css?t={hash}" />
+    <style>
+      html,
+      body,
+      .lupine-root {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
     <script defer src="{SUBDIR}/index.js?t={hash}"></script>
     <!-- Remove Cloudflare Web Analytics if you clone this project -->
     <script

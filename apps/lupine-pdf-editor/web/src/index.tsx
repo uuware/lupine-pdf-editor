@@ -1,34 +1,13 @@
-// css order is important
-import './styles/global.css';
-import './styles/app.css';
+import { bindRouter, PageRouter, setDefaultPageTitle } from 'lupine.web';
+import { AppPage } from '../../app/src/index.web';
+// the primitives of the app in the page that the server renders
+import 'lupine.native.core/web/server';
 
-import {
-  bindRouter,
-  bindGlobalStyle,
-  debugWatch,
-  isFrontEnd,
-  PageRouter,
-  webEnv,
-  bindLang,
-  bindTheme,
-  setDefaultPageTitle,
-} from 'lupine.components';
-import { baseCss } from './styles/base-css';
-import { themes } from './styles/theme';
-import { AppResponsiveFrame } from './frames/app-responsive-frame';
-import { HomePage } from './pages/home-page';
+// The page of the site is the app (app/), in the same bundle. keep: the app is made once and stays; when the address
+// changes (its own pages, the back button) it follows the address itself.
 
-bindLang('zh-cn', {});
-bindTheme('light', themes);
-bindGlobalStyle('comm-css', baseCss, false, true);
 setDefaultPageTitle('Lupine PDF Editor');
 
-if (isFrontEnd() && webEnv('NODE_ENV', '') === 'development') {
-  debugWatch(webEnv('API_PORT', 0));
-}
-
 const pageRouter = new PageRouter();
-pageRouter.setFramePage({ component: AppResponsiveFrame, placeholderClassname: 'user-page-placeholder' });
-pageRouter.use('*', HomePage);
-
+pageRouter.use('*', AppPage, { keep: true });
 bindRouter(pageRouter);

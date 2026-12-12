@@ -1,35 +1,5 @@
-// css order is important
-import '../styles/global.css';
-import '../styles/app.css';
+import { start } from '../../../app/src/index.web';
 
-import {
-  bindRouter,
-  PageRouter,
-  bindTheme,
-  bindLang,
-  setDefaultPageTitle,
-  isFrontEnd,
-  debugWatch,
-  webEnv,
-  bindGlobalStyle,
-} from 'lupine.components';
-import { themes } from '../styles/theme';
-import { baseCss } from '../styles/base-css';
-import { AppResponsiveFrame } from '../frames/app-responsive-frame';
-import { HomePage } from '../pages/home-page';
-
-if (isFrontEnd() && webEnv('NODE_ENV', '') === 'development') {
-  debugWatch(webEnv('API_PORT', 0));
-}
-
-bindLang('zh-cn', {});
-bindTheme('light', themes);
-bindGlobalStyle('comm-css', baseCss, false, true);
-setDefaultPageTitle('Lupine PDF Editor');
-
-const pageRouter = new PageRouter();
-pageRouter.setFramePage({ component: AppResponsiveFrame, placeholderClassname: 'user-page-placeholder' });
-pageRouter.setSubDir('/lupine-pdf-editor');
-pageRouter.use('*', HomePage);
-
-bindRouter(pageRouter);
+// The page for GitHub Pages (https://uuware.github.io/lupine-pdf-editor/): the app without the server, in the folder
+// of the project. Its 404.html sends other addresses of the folder to this page. npm run build, then npm run cp-docs.
+if (typeof document === 'object') start(document.querySelector<HTMLElement>('.lupine-root') || document.body, '/lupine-pdf-editor');

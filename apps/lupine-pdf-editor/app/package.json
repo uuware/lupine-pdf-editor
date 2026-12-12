@@ -1,0 +1,11 @@
+{
+  "name": "lupine-pdf-editor-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A PDF editor in the browser (PEditor of lupine.web.components). The page around it is made with lupine.native.components; for now it is only for the web.",
+  "dependencies": {
+    "lupine.native.components": "^1.1.3",
+    "lupine.native.core": "^1.1.4",
+    "lupine.web.components": "^1.3.2"
+  }
+}
